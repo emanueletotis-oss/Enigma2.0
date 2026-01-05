@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Enigma App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.jpg">
+    <meta name="theme-color" content="#8c5533">
+</head>
+<body>
+
+    <!-- SCHERMATA LOGIN -->
+    <div id="screen-login" class="screen active">
+        <div class="card-main">
+            <h2>Inserire chiave di decriptazione</h2>
+            <input type="password" id="key-input" placeholder="••••">
+            <button id="btn-enter" class="btn-primary">Accedi</button>
+        </div>
+        <button id="btn-create-key" class="btn-outline">
+            + Crea nuova chiave di<br>decriptazione
+        </button>
+    </div>
+
+    <!-- SCHERMATA PRINCIPALE -->
+    <div id="screen-app" class="screen">
+        <header class="tab-header">
+            <span id="tab-cripto" class="tab active">Criptamento</span>
+            <span class="divider"></span>
+            <span id="tab-decripto" class="tab">Decriptamento</span>
+        </header>
+
+        <main class="content">
+            <div class="io-group">
+                <label id="label-top">Testo da criptare</label>
+                <div class="text-container">
+                    <textarea id="input-text" placeholder="Scrivi qui..."></textarea>
+                    <button class="btn-icon" onclick="clearInput()">🗑️</button>
+                </div>
+            </div>
+
+            <div class="io-group">
+                <label id="label-bottom">Testo criptato</label>
+                <div class="text-container">
+                    <textarea id="output-text" readonly></textarea>
+                    <button class="btn-icon" onclick="copyOutput()">Copia</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- POPUP CREAZIONE CHIAVE -->
+    <div id="popup-overlay" class="overlay">
+        <div class="popup">
+            <h3>Nuova Chiave</h3>
+            <div class="popup-inputs">
+                <input type="text" id="new-key" placeholder="Inserisci chiave">
+                <input type="text" id="confirm-key" placeholder="Conferma chiave">
+            </div>
+            <div class="popup-actions">
+                <button id="btn-confirm-new" class="btn-confirm">Conferma</button>
+                <button id="btn-close-popup" class="btn-cancel">Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

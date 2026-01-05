@@ -1,0 +1,15 @@
+{
+  "name": "Enigma App",
+  "short_name": "Enigma",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#8c5533",
+  "theme_color": "#8B4513",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
